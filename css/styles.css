@@ -1,0 +1,187 @@
+:root {
+  --bg-main: #f6efe9;
+  --bg-sidebar: #e8ded6;
+  --accent: #c97b63;
+  --text-main: #2e2e2e;
+}
+
+/* ===== GENERAL ===== */
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: var(--bg-main);
+  color: var(--text-main);
+}
+
+.app {
+  display: flex;
+  height: 100vh;
+}
+
+/* ===== SIDEBAR (DESKTOP) ===== */
+.sidebar {
+  width: 230px;
+  background: var(--bg-sidebar);
+  padding: 20px;
+}
+
+.sidebar h2 {
+  margin: 0;
+  font-weight: 600;
+}
+
+.nav-menu {
+  margin-top: 30px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.nav-item img {
+  width: 26px;
+}
+
+.nav-item span {
+  font-size: 14px;
+}
+
+.nav-item:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+/* ===== CONTENT ===== */
+.content {
+  flex: 1;
+  padding: 30px;
+  overflow-y: auto;
+}
+
+.content h2 {
+  margin-bottom: 25px;
+}
+
+/* ===== GÉNEROS EN CÍRCULOS ===== */
+.genres {
+  display: grid;
+  grid-template-columns: repeat(3, 180px);
+  gap: 30px;
+}
+
+.genre {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  background-color: rgba(0, 0, 0, 0.35);
+  background-blend-mode: multiply;
+
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-weight: bold;
+  font-size: 16px;
+  text-align: center;
+
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.genre:hover {
+  transform: scale(1.05);
+}
+
+/* ===== LOGIN ===== */
+.login-body {
+  height: 100vh;
+  background: linear-gradient(135deg, #f6efe9, #e8ded6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-card {
+  background: white;
+  padding: 40px;
+  border-radius: 25px;
+  width: 90%;
+  max-width: 360px;
+  text-align: center;
+}
+
+.login-card h1 {
+  margin-bottom: 5px;
+}
+
+.login-card p {
+  margin-bottom: 25px;
+  color: #666;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+.login-card button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  background: var(--accent);
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .app {
+    flex-direction: column;
+  }
+
+  /* Sidebar se vuelve navbar */
+  .sidebar {
+    width: 100%;
+    padding: 10px;
+    order: 2;
+  }
+
+  .nav-menu {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 0;
+  }
+
+  .nav-item {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .nav-item span {
+    display: none;
+  }
+
+  /* Géneros */
+  .genres {
+    grid-template-columns: repeat(2, 1fr);
+    justify-items: center;
+  }
+
+  .genre {
+    width: 140px;
+    height: 140px;
+    font-size: 14px;
+  }
+}
